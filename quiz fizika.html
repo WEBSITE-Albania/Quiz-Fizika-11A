@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Fizika 11</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#2980b9,#6dd5fa);
+    margin:0;
+    padding:0;
+    color:white;
+}
+.container{
+    max-width:800px;
+    margin:50px auto;
+    background:white;
+    color:#333;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+h1,h2{
+    text-align:center;
+}
+button{
+    background:#2980b9;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{
+    background:#1f6391;
+}
+.option{
+    background:#ecf0f1;
+    padding:15px;
+    margin:10px 0;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.option:hover{
+    background:#d6eaf8;
+}
+.timer{
+    text-align:right;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:20px 0;
+}
+table,th,td{
+    border:1px solid #ccc;
+}
+th,td{
+    padding:8px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="start">
+<h1>QUIZ FIZIKA 11</h1>
+<p><b>Mirësevini në quiz fizika 11!</b></p>
+<p>
+• Çdo klikim kalon në pyetjen tjetër<br>
+• Nuk mund të ktheheni mbrapa<br>
+• Keni 20 minuta kohë<br>
+• Pas mbarimit të kohës testi mbyllet automatikisht
+</p>
+<h3>Tabela e Notave</h3>
+<table>
+<tr><th>Pikë</th><th>Notë</th></tr>
+<tr><td>0-6</td><td>4</td></tr>
+<tr><td>7-10</td><td>5</td></tr>
+<tr><td>11-14</td><td>6</td></tr>
+<tr><td>15-17</td><td>7</td></tr>
+<tr><td>18-20</td><td>8</td></tr>
+<tr><td>21-23</td><td>9</td></tr>
+<tr><td>24-25</td><td>10</td></tr>
+</table>
+<center><button onclick="startQuiz()">Fillo Quiz-in</button></center>
+</div>
+
+<p><center><b>Andrea Vesho, Luis Mara, Sibora Collaku, Emi Kuqo</b></center></p>
+
+<div class="container" id="quiz" style="display:none;">
+<div class="timer" id="timer"></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+</div>
+
+<div class="container" id="result" style="display:none;"></div>
+
+<script>
+const questions = [
+{q:"Çfarë studion fizika?",a:["Lëvizjen e trupave","Dukuritë natyrore","Biologjinë","Kiminë"],c:0},
+{q:"Njësia e forcës është:",a:["Xhaul (J)","Njuton (N)","Vat (W)","Ohm (Ω)"],c:1},
+{q:"Formula e shpejtësisë është:",a:["v = s/t","v = t/s","v = s·t","v = t·s"],c:0},
+{q:"Njësia e punës është:",a:["Xhaul (J)","Njuton (N)","Vat (W)","Volt (V)"],c:0},
+{q:"Shpejtësia e dritës është rreth:",a:["300 000 km/s","150 000 km/s","30 000 km/s","3 000 km/s"],c:0},
+{q:"Energjia kinetike varet nga:",a:["Vetëm shpejtësia","Masa dhe shpejtësia","Temperatura","Vetëm masa"],c:1},
+{q:"Forca e rëndesës vepron:",a:["Lart","Anash","Poshtë","Horizontale"],c:2},
+{q:"Njësia e fuqisë është:",a:["Xhaul (J)","Newton (N)","Vat (W)","Volt (V)"],c:2},
+{q:"Presioni matet në:",a:["Pascal (Pa)","Newton (N)","Xhaul (J)","Vat (W)"],c:0},
+{q:"Ligji i parë i Njutonit flet për:",a:["Veprimin dhe kundërveprimin","Inercinë","Përshpejtimin","Gravitetin"],c:1},
+{q:"Energjia potenciale varet nga:",a:["Lartësia","Shpejtësia","Koha","Temperatura"],c:0},
+{q:"Njësia e tensionit është:",a:["Volt (V)","Xhaul (J)","Amper (A)","Ohm (Ω)"],c:0},
+{q:"Rryma elektrike matet në:",a:["Volt (V)","Ohm (Ω)","Amper (A)","Vat (W)"],c:2},
+{q:"Shpejtësia është madhësi:",a:["Skalare","Vektoriale","Statike","Termike"],c:1},
+{q:"Forca matet me:",a:["Barometër","Dinamometër","Termometër","Ampermetër"],c:1},
+{q:"Njësia e masës është:",a:["Newton (N)","Gram (g)","Kilogram (kg)","Xhaul (J)"],c:2},
+{q:"Ligji i Ohmit është:",a:["U = I·R","P = U·I","F = m·a","E = m·g·h"],c:0},
+{q:"Puna mekanike është:",a:["P = F·s","Ek = ½mv²","Ep = mgh","v = s/t"],c:0},
+{q:"Fuqia është:",a:["P = A/t","P=F·s","P=m·v","P=U·I"],c:0},
+{q:"Energjia ruhet sipas:",a:["Ligjit të Ohmit","Ligjit të Njutonit","Ligjit të ruajtjes së energjisë","Ligjit termik"],c:2},
+{q:"Valët zanore përhapen në:",a:["Vakum","Ujë","Metal","Ajër"],c:3},
+{q:"Temperatura matet me:",a:["Barometër","Termometër","Voltmetër","Ampermetër"],c:1},
+{q:"Njësia e rezistencës është:",a:["Volt (V)","Ohm (Ω)","Vat (W)","Amper (A)"],c:1},
+{q:"Dendësia është:",a:["d = m/V","d = V/m","d = m·V","d = m+V"],c:0},
+{q:"Shpejtësia mesatare është:",a:["s·t","s/t","t/s","s+t"],c:1}
+];
+
+let index=0;
+let score=0;
+let time=1200;
+let timer;
+
+function startQuiz(){
+document.getElementById("start").style.display="none";
+document.getElementById("quiz").style.display="block";
+startTimer();
+showQuestion();
+}
+
+function startTimer(){
+timer=setInterval(()=>{
+time--;
+let min=Math.floor(time/60);
+let sec=time%60;
+document.getElementById("timer").innerText="Koha: "+min+":"+(sec<10?"0":"")+sec;
+if(time<=0){
+clearInterval(timer);
+endQuiz();
+}
+},1000);
+}
+
+function showQuestion(){
+if(index>=questions.length){
+endQuiz();
+return;
+}
+let q=questions[index];
+document.getElementById("question").innerText=(index+1)+". "+q.q;
+let opt="";
+q.a.forEach((item,i)=>{
+opt+=`<div class="option" onclick="check(${i})">${item}</div>`;
+});
+document.getElementById("options").innerHTML=opt;
+}
+
+function check(i){
+if(i===questions[index].c){
+score++;
+}
+index++;
+showQuestion();
+}
+
+function endQuiz(){
+clearInterval(timer);
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+let grade,emoji,msg;
+if(score<=6){grade=4; emoji="😞"; msg="Duhet më shumë punë.";}
+else if(score<=10){grade=5; emoji="😐"; msg="Mund të përmirësohesh.";}
+else if(score<=14){grade=6; emoji="🙂"; msg="Mirë, vazhdo kështu.";}
+else if(score<=17){grade=7; emoji="😊"; msg="Rezultat i mirë!";}
+else if(score<=20){grade=8; emoji="😃"; msg="Shumë mirë!";}
+else if(score<=23){grade=9; emoji="🏆"; msg="Shkëlqyeshëm!";}
+else{grade=10; emoji="🌟"; msg="Perfekt! Bravo!";}
+document.getElementById("result").innerHTML=`
+<h1>Rezultati Final</h1>
+<h2>${score} / 25</h2>
+<h2>Nota: ${grade}</h2>
+<h2>${emoji}</h2>
+<p>${msg}</p>
+<center><button onclick="location.reload()">Rifillo</button></center>
+`;
+}
+</script>
+</body>
+</html>
